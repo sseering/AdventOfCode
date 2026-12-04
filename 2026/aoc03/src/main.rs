@@ -403,6 +403,20 @@ impl Coord2d {
         self.col = c;
     }
 
+    fn three_points_are_clockwise(a: Self, b: Self, c: Self) -> bool {
+        let orientation = ((b.col - a.col) * (c.row - b.row)) - ((b.row - a.row) * (c.col - b.col));
+
+        // if orientation == 0 {
+        //     println!("Collinear");
+        // } else if orientation > 0 {
+        //     println!("Clockwise");
+        // } else {
+        //     println!("CounterClockwise");
+        // }
+
+        return orientation > 0;
+    }
+
     fn has_tree(&self, width: usize, height: usize, forest: &Vec<Vec<bool>>) -> bool {
         if self.row < 0 || self.col < 0 {
             return false;
@@ -684,7 +698,7 @@ fn part_2_parse(forest_map: &str) -> Option<(usize, Vec<Vec<bool>>, Vec<Coord2d>
     return Some((width, tree_pos, tree_coords));
 }
 
-fn part_2(forest_map: &str) -> Option<usize> {
+fn part_2_worse(forest_map: &str) -> Option<usize> {
     let (width, tree_pos, tree_coords) = part_2_parse(forest_map)?;
 
     let height = tree_pos.len();
@@ -714,9 +728,36 @@ fn part_2(forest_map: &str) -> Option<usize> {
     return Some(res);
 }
 
+fn part_2(forest_map: &str) -> Option<usize> {
+    let (width, tree_pos, tree_coords) = part_2_parse(forest_map)?;
+
+    let height = tree_pos.len();
+    let mut res = 0;
+    for (point_a, point_b) in Combinations2Iter::new(&tree_coords) {
+        let mut diff = point_b - point_a;
+        diff.rotate90();
+        let possible_c = point_a + diff;
+        if !Coord2d::three_points_are_clockwise(point_a, point_b, possible_c) {
+            continue;
+        }
+        if !possible_c.has_tree(width, height, &tree_pos) {
+            continue;
+        }
+        let possible_d = point_b + diff;
+        if !possible_d.has_tree(width, height, &tree_pos) {
+            continue;
+        }
+
+        res += 1;
+    }
+
+    return Some(res / 2);
+}
+
 fn main() {
     println!("Part 1: {0:?}", part_1(INPUT));
     println!("Part 2: {0:?}", part_2(INPUT));
+    println!("Part worse 2: {0:?}", part_2_worse(INPUT));
 
     println!("Done.");
 }
