@@ -364,6 +364,13 @@ fn part_2(
     light_2_coord: Coord2d,
     light_3_coord: Coord2d,
 ) -> Option<Coord2d> {
+    // This code for part 2 can give more than 1 answer.
+    // It works by triangualting via overlapping 3 circles.
+    // This correcet answer must neccesarily lay on the 3 circles.
+    // So this method is neccessary but not sufficient.
+    // Because we work with manahttan distances there can be a few more points that also lay on all 3 circles but are not the expected answer.
+    // This is good enough for now.
+
     let dist_1 = adj.taxi_cab_distance(1, light_id_to_position)?;
     let dist_2 = adj.taxi_cab_distance(2, light_id_to_position)?;
     let dist_3 = adj.taxi_cab_distance(3, light_id_to_position)?;
