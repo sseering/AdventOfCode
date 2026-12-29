@@ -61,6 +61,7 @@ def main() -> None:
 
     progress.mark_progress(COLOR_LOST, 2015, range(1, 8))
     progress.mark_progress(COLOR_SUCCESS, 2015, range(8, 18))
+    progress.mark_progress(COLOR_LOST, 2015, [19], [1])
 
     progress.mark_progress(COLOR_LOST, 2016, range(1, 22))
     progress.mark_progress(COLOR_LOST, 2016, [22], [1])
@@ -70,10 +71,12 @@ def main() -> None:
     progress.mark_progress(COLOR_UNKNOWN, 2017, [13], [2])
     progress.mark_progress(COLOR_UNKNOWN, 2017, [16], [2])
     progress.mark_progress(COLOR_LOST, 2017, [17])
-    progress.mark_progress(COLOR_SUCCESS, 2017, [18], [1])
+    progress.mark_progress(COLOR_LOST, 2017, [18], [1])
 
     progress.mark_progress(COLOR_SUCCESS, 2018, range(1, 11))
     progress.mark_progress(COLOR_UNKNOWN, 2018, [6])
+    progress.mark_progress(COLOR_LOST, 2018, [11])
+    progress.mark_progress(COLOR_LOST, 2018, [12], [1])
 
     progress.mark_progress(COLOR_SUCCESS, 2019, [1, 2, 3, 5])
     progress.mark_progress(COLOR_UNKNOWN, 2019, [9])
@@ -90,8 +93,10 @@ def main() -> None:
     progress.mark_progress(COLOR_SUCCESS, 2021, [25], [1])
 
     progress.mark_progress(COLOR_SUCCESS, 2022, range(1, 16))
+    progress.mark_progress(COLOR_LOST, 2022, [16], [1])
 
     progress.mark_progress(COLOR_SUCCESS, 2023, range(1, 5))
+    progress.mark_progress(COLOR_LOST, 2023, [5], [1])
 
     progress.mark_progress(COLOR_SUCCESS, 2024, range(1, 6))
     progress.mark_progress(COLOR_SUCCESS, 2024, [6], [1])
