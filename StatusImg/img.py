@@ -60,7 +60,7 @@ def main() -> None:
     progress = Progress()
 
     progress.mark_progress(COLOR_LOST, 2015, range(1, 8))
-    progress.mark_progress(COLOR_SUCCESS, 2015, range(8, 17))
+    progress.mark_progress(COLOR_SUCCESS, 2015, range(8, 18))
 
     progress.mark_progress(COLOR_LOST, 2016, range(1, 22))
     progress.mark_progress(COLOR_LOST, 2016, [22], [1])
