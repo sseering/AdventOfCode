@@ -101,6 +101,7 @@ def main() -> None:
 
     progress.mark_progress(COLOR_SUCCESS, 2026, range(1, 7))
     progress.mark_progress(COLOR_UNKNOWN, 2026, [6], [2])
+    progress.mark_progress(COLOR_SUCCESS, 2026, [8])
 
     with cairo.SVGSurface('StatusImg.svg', IMG_WIDTH, 435) as surface:
         cnt = cairo.Context(surface)
